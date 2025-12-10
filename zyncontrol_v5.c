@@ -47,9 +47,9 @@
 //-----------------------------------------------------------------------------
 
 #define MCP23017_1_BASE_PIN 100
-#define MCP23017_1_I2C_ADDRESS 0x20
-#define MCP23017_1_INTA_PIN  5 // wiringPi 21
-#define MCP23017_1_INTB_PIN  6 // wiringPi 22
+#define MCP23017_1_I2C_ADDRESS 0x27
+#define MCP23017_1_INTA_PIN  0 // wiringPi 21
+#define MCP23017_1_INTB_PIN  3 // wiringPi 22
 
 void zynmcp23017_ISR_bankA_1() {
 	zynmcp23017_ISR(0, 0);
@@ -67,9 +67,9 @@ void (*zynmcp23017_ISRs_1[2]) = {
 //-----------------------------------------------------------------------------
 
 #define MCP23017_2_BASE_PIN 200
-#define MCP23017_2_I2C_ADDRESS 0x21
-#define MCP23017_2_INTA_PIN 17 // wiringPi 0
-#define MCP23017_2_INTB_PIN 27 // wiringPi 2
+#define MCP23017_2_I2C_ADDRESS 0x26
+#define MCP23017_2_INTA_PIN 21 // wiringPi 0
+#define MCP23017_2_INTB_PIN 22 // wiringPi 2
 
 void zynmcp23017_ISR_bankA_2() {
 	zynmcp23017_ISR(1, 0);
@@ -99,18 +99,40 @@ void init_zynmcp23017s() {
 extern uint16_t num_zynswitches;
 
 void init_zynswitches() {
-	reset_zynswitches();
-	int i;
-	fprintf(stderr, "ZynCore: Setting-up 20+4 x Zynswitches...\n");
-	for (i=0;i<16;i++) setup_zynswitch(4+i, MCP23017_1_BASE_PIN + i, 1);
-	for (i=0;i<8;i++) setup_zynswitch(20+i, MCP23017_2_BASE_PIN + i, 1);
-	num_zynswitches = 28;
-	#ifndef ZYNAPTIK_CONFIG
-	fprintf(stderr, "ZynCore: Setting-up 2 x Zynswitches in RBPi GPIO...\n");
-	setup_zynswitch(num_zynswitches, RBPI_GPIO_EXT1, 1);
-	setup_zynswitch(num_zynswitches + 1, RBPI_GPIO_EXT2, 1);
-	num_zynswitches += 2;
-	#endif
+        reset_zynswitches();
+        int i;
+        fprintf(stderr, "ZynCoreMANIAV5: Setting-up 20+4 x Zynswitches...\n");
+        setup_zynswitch(3, 215, 1);
+        setup_zynswitch(2, 200, 1);
+        setup_zynswitch(1, 107, 1);
+        setup_zynswitch(0, 108, 1);
+
+        // ROW 1
+        setup_zynswitch(23, 112, 1);
+        setup_zynswitch(22, 103, 1);
+        setup_zynswitch(21, 204, 1);
+        setup_zynswitch(20, 211, 1);
+
+        setup_zynswitch(19, 113, 1);
+        setup_zynswitch(18, 102, 1);
+        setup_zynswitch(17, 205, 1);
+        setup_zynswitch(16, 210, 1);
+
+        setup_zynswitch(15, 114, 1);
+        setup_zynswitch(14, 101, 1);
+        setup_zynswitch(13, 206, 1);
+        setup_zynswitch(12, 209, 1);
+
+        setup_zynswitch(11, 115, 1);
+        setup_zynswitch(10, 100, 1);
+        setup_zynswitch(9, 207, 1);
+        setup_zynswitch(8, 208, 1);
+
+        setup_zynswitch(7, 111, 1);
+        setup_zynswitch(6, 104, 1);
+        setup_zynswitch(5, 203, 1);
+        setup_zynswitch(4, 212, 1);
+
 }
 
 //-----------------------------------------------------------------------------
@@ -118,18 +140,18 @@ void init_zynswitches() {
 //-----------------------------------------------------------------------------
 
 void init_zynpots() {
-	reset_zyncoders();
-	reset_zynpots();
+        reset_zyncoders();
+        reset_zynpots();
 
-	fprintf(stderr, "ZynCore: Setting-up Zynpots => 4 x PEC11 ...\n");
-	setup_zyncoder(0, MCP23017_2_BASE_PIN + 8, MCP23017_2_BASE_PIN + 9);
-	setup_zyncoder(1, MCP23017_2_BASE_PIN + 10, MCP23017_2_BASE_PIN + 11);
-	setup_zyncoder(2, MCP23017_2_BASE_PIN + 12, MCP23017_2_BASE_PIN + 13);
-	setup_zyncoder(3, MCP23017_2_BASE_PIN + 14, MCP23017_2_BASE_PIN + 15);
-	int i;
-	for (i=0;i<4;i++) {
-		setup_zynpot(i,ZYNPOT_ZYNCODER,i);
-	}
+        fprintf(stderr, "ZynCoreMANIAV5: Setting-up Zynpots => 4 x PEC11 ...\n");
+        setup_zyncoder(3, MCP23017_2_BASE_PIN + 13, MCP23017_2_BASE_PIN + 14);
+        setup_zyncoder(2, MCP23017_2_BASE_PIN + 2, MCP23017_2_BASE_PIN + 1);
+        setup_zyncoder(1, MCP23017_1_BASE_PIN + 5, MCP23017_1_BASE_PIN + 6);
+        setup_zyncoder(0, MCP23017_1_BASE_PIN + 10, MCP23017_1_BASE_PIN + 9);
+        int i;
+        for (i=0;i<4;i++) {
+                setup_zynpot(i,ZYNPOT_ZYNCODER,i);
+        }
 }
 
 void end_zynpots() {
